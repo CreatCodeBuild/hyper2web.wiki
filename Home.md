@@ -1,8 +1,23 @@
 Welcome to the hyper2web wiki!
 # Documentation
-```
+```python
 from hyper2web import app
-app = app.App()
+
+if __name__ == '__main__':
+
+	# A basic callback style API is provided
+	async def get_name(handler):
+		print('GET name hit')
+		await handler.send_and_end('GET name hit')
+
+	async def post_message(handler):
+		print('Data Received:', str(handler.data, encoding='utf8'))
+		await handler.send_and_end(str(handler.data, encoding='utf8'))
+
+	app = app.App(port=5000)	
+	app.get('name', get_name)
+	app.post('message', post_message)
+	app.up()
 ```
 ## class App
 #### __init__(self, port=5000, root='./public', static_file_handle='auto', root_route='index.html')
