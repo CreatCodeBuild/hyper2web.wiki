@@ -12,11 +12,11 @@ The constructor of App class.
 route: the restful api
 handler: an async function which accepts only one argument, an EndPointHandler
 ```
-	async def get_name(handler):
-		print('GET name hit')
-		await handler.send_and_end('GET name hit')
+async def get_name(handler):
+	print('GET name hit')
+	await handler.send_and_end('GET name hit')
 
-	app.get('name', get_name)
+app.get('name', get_name)
 ```
 
 ## class EndPointHandler
