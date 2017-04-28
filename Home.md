@@ -55,5 +55,5 @@ Send data to client and end this stream.
 Send this file to client and end this stream. You should always use this method to send files.  
 If you use `send_and_end`, you have to manage flow control yourself.
 
-`await send_error(stream. http.Stream, error: int)`:
+`await send_error(stream. http.Stream, error: int)`:  
 Send a HTTP error code to client.  
