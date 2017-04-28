@@ -31,6 +31,7 @@ async def get_name(http: http.HTTP, stream: http.Stream):
 app.get('name', get_name)
 ```
 
+## Module `http`
 ## class Stream
 ### properties
 `stream_id: int`:   
@@ -44,3 +45,15 @@ data of this request. Could be `None`
 
 
 ## class HTTP
+__You should never construct a HTTP instance yourself. You only get it from the parameter of your router handler function.__
+
+### methods
+`await send_and_end(stream: http.Stream, data: bytes)`:  
+Send data to client and end this stream.
+
+`await send_file(stream: http.Stream, file_path: str)`:  
+Send this file to client and end this stream. You should always use this method to send files.  
+If you use `send_and_end`, you have to manage flow control yourself.
+
+`await send_error(stream. http.Stream, error: int)`:
+Send a HTTP error code to client.  
